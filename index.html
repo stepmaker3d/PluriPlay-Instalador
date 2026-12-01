@@ -250,27 +250,28 @@
     </div>
   </div>
 
-  <div class="painel-instalar" id="area-instalar">
-    <esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+   <div class="painel-instalar" id="area-instalar">
+    <div class="opcoes">
+      <div class="opcao principal">
+        <div class="opcao-tag">Recomendado</div>
+        <div class="opcao-titulo">PLURI PLAY</div>
+        <div class="opcao-desc">Placa comercial — cores normais da tela.</div>
+        <div class="opcao-versao" id="versao-comercial">&nbsp;</div>
+        <esp-web-install-button manifest="manifest.json">
+          <button slot="activate" class="botao">Instalar</button>
+        </esp-web-install-button>
+      </div>
+      <div class="opcao">
+        <div class="opcao-tag cinza">Placa de teste</div>
+        <div class="opcao-titulo">CYD 1 TESTE</div>
+        <div class="opcao-desc">Placa com as cores da tela invertidas.</div>
+        <div class="opcao-versao" id="versao-teste">&nbsp;</div>
+        <esp-web-install-button manifest="manifest_teste.json">
+          <button slot="activate" class="botao secundario">Instalar</button>
+        </esp-web-install-button>
+      </div>
+    </div>
+    <p>Na dúvida, use <b>PLURI PLAY</b>. Se depois de instalar as cores da tela ficarem estranhas
+      (parecendo um negativo de foto), instale a outra opção.</p>
     <p>Funciona no Google Chrome ou Microsoft Edge, no computador (não funciona no celular).</p>
   </div>
-
-  <div id="sem-suporte">
-    Seu navegador não é compatível com esse instalador. Abra esta mesma
-    página no <b>Google Chrome</b> ou <b>Microsoft Edge</b>, num computador,
-    para conseguir instalar.
-  </div>
-
-  <footer>PLURI PLAY — Instalador de firmware</footer>
-
-</main>
-
-<script>
-  if (!navigator.serial) {
-    document.getElementById('area-instalar').style.display = 'none';
-    document.getElementById('sem-suporte').style.display = 'block';
-  }
-</script>
-
-</body>
-</html>
