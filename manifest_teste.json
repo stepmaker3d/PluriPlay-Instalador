@@ -1,0 +1,16 @@
+{
+  "name": "PLURI PLAY (CYD 1 TESTE)",
+  "version": "4.26",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "PluriPlay_V4.26_CYD1_TESTE.ino.bootloader.bin", "offset": 4096 },
+        { "path": "PluriPlay_V4.26_CYD1_TESTE.ino.partitions.bin", "offset": 32768 },
+        { "path": "boot_app0.bin", "offset": 57344 },
+        { "path": "PluriPlay_V4.26_CYD1_TESTE.ino.bin", "offset": 65536 }
+      ]
+    }
+  ]
+}

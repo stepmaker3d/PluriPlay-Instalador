@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLURI PLAY — Instalar firmware</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --fundo: #0b0b12;
+    --painel: #14141f;
+    --borda: #2a2a3a;
+    --roxo: #7b2ff7;
+    --lilas: #c77dff;
+    --rosa: #ff2e88;
+    --texto: #f2f0f7;
+    --texto-fraco: #9b97ad;
+    --aviso: #ffb020;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--fundo);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(123,47,247,0.18), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(255,46,136,0.12), transparent 45%);
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+
+  main {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--lilas);
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+  }
+
+  .selo::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rosa);
+    box-shadow: 0 0 10px var(--rosa);
+  }
+
+  h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  h1 span {
+    background: linear-gradient(90deg, var(--lilas), var(--rosa));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .aviso-topo {
+    background: rgba(255,176,32,0.10);
+    border: 1px solid rgba(255,176,32,0.45);
+    border-left: 3px solid var(--aviso);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--texto);
+    margin: 0 0 28px;
+  }
+
+  .aviso-topo b { color: var(--aviso); }
+
+  .aviso-topo a {
+    color: var(--rosa);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .aviso-topo a:hover { text-decoration: underline; }
+
+  .passos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .passo {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+
+  .passo .n {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(123,47,247,0.25);
+    border: 1px solid var(--roxo);
+    color: var(--lilas);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .passo .txt {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--texto);
+  }
+
+  .passo .txt b { color: var(--lilas); }
+
+  .painel-instalar {
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .painel-instalar p {
+    color: var(--texto-fraco);
+    font-size: 13.5px;
+    margin: 14px 0 0;
+  }
+
+  .opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 520px) { .opcoes { grid-template-columns: 1fr; } }
+  .opcao {
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 18px 14px;
+    background: rgba(255,255,255,0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .opcao.principal {
+    border-color: var(--roxo);
+    background: rgba(123,47,247,0.10);
+  }
+  .opcao-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lilas);
+  }
+  .opcao-tag.cinza { color: var(--texto-fraco); }
+  .opcao-titulo { font-size: 18px; font-weight: 700; }
+  .opcao-desc { font-size: 13px; color: var(--texto-fraco); line-height: 1.4; min-height: 36px; }
+  .opcao-versao { font-size: 12.5px; color: var(--aviso); font-weight: 600; margin-bottom: 6px; }
+  .botao {
+    background: var(--roxo);
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .botao:hover { filter: brightness(1.15); }
+  .botao.secundario {
+    background: transparent;
+    border: 1px solid var(--borda);
+    color: var(--texto);
+  }
+  .painel-instalar p b { color: var(--lilas); }
+
+  esp-web-install-button {
+    --esp-tools-button-color: var(--roxo);
+    --esp-tools-button-text-color: #fff;
+  }
+
+  #sem-suporte {
+    display: none;
+    background: rgba(255,46,136,0.12);
+    border: 1px solid var(--rosa);
+    color: var(--texto);
+    border-radius: 14px;
+    padding: 18px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  footer {
+    margin-top: 32px;
+    color: var(--texto-fraco);
+    font-size: 12.5px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="selo">INSTALADOR DIRETO PELO NAVEGADOR</div>
+
+  <h1>Atualize o seu <span>PLURI PLAY</span> em três cliques</h1>
+<!-- ===== PLURI PLAY - versão atual (lida do manifest.json) ===== -->
+<div id="pp-versao" style="display:inline-flex;align-items:center;gap:10px;margin:14px 0 6px;padding:10px 18px;border-radius:999px;background:#1E2248;border:2px solid #FFB020;font-family:inherit">
+  <span style="width:10px;height:10px;border-radius:50%;background:#3DDC84;display:inline-block"></span>
+  <span style="color:#B9BDE3;font-size:15px;font-weight:600">Versão disponível:</span>
+  <span id="pp-versao-num" style="color:#FFB020;font-size:20px;font-weight:800">carregando…</span>
+</div>
+<script>
+  fetch('manifest.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (m) {
+      document.getElementById('pp-versao-num').textContent = 'V' + m.version;
+      document.getElementById('versao-comercial').textContent = 'Versão V' + m.version;
+    })
+    .catch(function () {
+      document.getElementById('pp-versao').style.display = 'none';
+    });
+</script>
+<script>
+  fetch('manifest_teste.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (m) { document.getElementById('versao-teste').textContent = 'Versão V' + m.version; })
+    .catch(function () {});
+</script>
+<!-- ===== fim da versão atual ===== -->
+  
+  <div class="aviso-topo">
+    <b>Atenção — primeira vez atualizando neste computador?</b><br>
+    Pode ser necessário instalar um driver antes, para o computador
+    reconhecer o equipamento. Isso só é preciso uma vez por computador.
+    <a href="CH341SER.ZIP" target="_blank" rel="noopener">Baixar o driver (CH340) →</a><br>
+    Baixe, abra o arquivo e clique em <b>Install</b>. Depois volte nesta
+    página e clique em instalar normalmente. No Mac e Linux isso
+    geralmente não é necessário.
+  </div>
+  <!-- ===== PLURI PLAY - Ajuda "a placa não aparece na lista" ===== -->
+<details style="margin:16px 0;padding:14px 16px;border:1px solid #3B4180;border-radius:12px;background:#1E2248;color:#B9BDE3;font-family:inherit;font-size:15px;line-height:1.5">
+  <summary style="cursor:pointer;color:#FFFFFF;font-weight:700">
+    A placa não aparece na lista? Clique aqui
+  </summary>
+  <ol style="margin:12px 0 0 0;padding-left:22px">
+    <li style="margin-bottom:8px"><b style="color:#FFB020">Ligue a chave do PLURI PLAY.</b>
+      Com a chave desligada, o cabo USB só carrega a bateria e o computador não enxerga o aparelho.</li>
+    <li style="margin-bottom:8px"><b style="color:#FFB020">Instale o driver (só na primeira vez):</b>
+      baixe o <a href="CH341SER.ZIP" download style="color:#5AA9FF">driver CH340 (CH341SER.ZIP)</a>,
+      descompacte, abra o <b>SETUP.EXE</b> e clique em <b>INSTALL</b>.
+      Depois desconecte e conecte o cabo de novo.</li>
+    <li style="margin-bottom:8px"><b style="color:#FFB020">Use um cabo de dados.</b>
+      Muitos cabos de carregador de celular só carregam. Se a placa não aparecer, teste outro cabo.</li>
+    <li style="margin-bottom:8px"><b style="color:#FFB020">Use o Google Chrome ou o Microsoft Edge</b>, no computador
+      (não funciona no celular).</li>
+    <li style="margin-bottom:8px"><b style="color:#FFB020">Feche outros programas</b> que possam estar usando o aparelho,
+      como a IDE do Arduino com o Monitor Serial aberto.</li>
+    <li style="margin-bottom:8px"><b style="color:#FFB020">Na lista do navegador</b>, escolha
+      <b>USB-SERIAL CH340 (COM…)</b> e clique em <b>Conectar</b>.</li>
+  </ol>
+  <p style="margin:10px 0 0 0;font-size:14px">
+    Para conferir: clique com o botão direito no <b>Iniciar</b> → <b>Gerenciador de Dispositivos</b> →
+    <b>Portas (COM e LPT)</b>. Deve aparecer <b>USB-SERIAL CH340</b>. Se aparecer
+    "Dispositivo desconhecido", falta o driver (passo 2). Se não aparecer nada, confira a chave e o cabo
+    (passos 1 e 3).
+  </p>
+</details>
+<!-- ===== fim da ajuda ===== -->
+
+  <div class="passos">
+    <div class="passo">
+      <div class="n">1</div>
+      <div class="txt">Conecte o <b>PLURI PLAY</b> no computador com um cabo USB. O aparelho tem <b>duas entradas USB-C</b> — use a do lado <b>direito</b>, que é a de atualização. A da esquerda é só para recarregar a bateria e não funciona para isso.</div>
+    </div>
+    <div class="passo">
+      <div class="n">2</div>
+      <div class="txt">Clique em <b>Instalar</b> na opção da sua placa (logo abaixo) e escolha a porta que aparecer na lista.</div>
+    </div>
+    <div class="passo">
+      <div class="n">3</div>
+      <div class="txt">Aguarde a barra de progresso terminar. Não desconecte o cabo até aparecer <b>concluído</b>.</div>
+    </div>
+  </div>
+
+  <div class="painel-instalar" id="area-instalar">
+    <div class="opcoes">
+      <div class="opcao principal">
+        <div class="opcao-tag">Recomendado</div>
+        <div class="opcao-titulo">PLURI PLAY</div>
+        <div class="opcao-desc">Placa comercial — cores normais da tela.</div>
+        <div class="opcao-versao" id="versao-comercial">&nbsp;</div>
+        <esp-web-install-button manifest="manifest.json">
+          <button slot="activate" class="botao">Instalar</button>
+        </esp-web-install-button>
+      </div>
+      <div class="opcao">
+        <div class="opcao-tag cinza">Placa de teste</div>
+        <div class="opcao-titulo">CYD 1 TESTE</div>
+        <div class="opcao-desc">Placa com as cores da tela invertidas.</div>
+        <div class="opcao-versao" id="versao-teste">&nbsp;</div>
+        <esp-web-install-button manifest="manifest_teste.json">
+          <button slot="activate" class="botao secundario">Instalar</button>
+        </esp-web-install-button>
+      </div>
+    </div>
+    <p>Na dúvida, use <b>PLURI PLAY</b>. Se depois de instalar as cores da tela ficarem estranhas
+      (parecendo um negativo de foto), instale a outra opção.</p>
+    <p>Funciona no Google Chrome ou Microsoft Edge, no computador (não funciona no celular).</p>
+  </div>
+
+  <div id="sem-suporte">
+    Seu navegador não é compatível com esse instalador. Abra esta mesma
+    página no <b>Google Chrome</b> ou <b>Microsoft Edge</b>, num computador,
+    para conseguir instalar.
+  </div>
+
+  <footer>PLURI PLAY — Instalador de firmware</footer>
+
+</main>
+
+<script>
+  if (!navigator.serial) {
+    document.getElementById('area-instalar').style.display = 'none';
+    document.getElementById('sem-suporte').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
